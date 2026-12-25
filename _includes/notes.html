@@ -1,0 +1,4 @@
+{% assign notes = site.notes | where: 'lang', page.lang | sort: 'date' | reverse %}
+{% for n in notes %}<article class="note"><time datetime="{{ n.date | date: '%Y-%m-%d' }}">{{ n.date | date: '%Y-%m-%d' }}</time><h3><a href="{{ n.url }}">{{ n.title }}</a></h3>
+{% assign plain = n.content | strip_html | strip %}<div class="prose">{% if plain.size < 400 %}{{ n.content | markdownify }}{% else %}<p>{{ n.content | markdownify | strip_html | truncate: 160 }}</p>{% endif %}</div></article>
+{% else %}<p>{{ site.data.ui[page.lang].empty }}</p>{% endfor %}

@@ -1,0 +1,32 @@
+{%- assign t = site.data.ui[page.lang] -%}{%- capture pk -%}profile_{{ page.lang }}{%- endcapture -%}{%- assign p = site.data[pk] -%}
+{%- if page.lang == 'zh' -%}{%- assign base = '/zh' -%}{%- else -%}{%- assign base = '' -%}{%- endif -%}{%- capture lk -%}label_{{ page.lang }}{%- endcapture -%}
+<header>
+  <div class="headline">
+    <h1>{% if page.lang == 'zh' %}张麒麟 <span class="zh">/ Qilin Zhang</span>{% else %}Qilin Zhang <span class="zh">/ 张麒麟</span>{% endif %}</h1>
+    {% for r in p.roles %}<p class="role"><strong>{{ r.title }}</strong> {{ r.detail }}</p>
+    {% endfor %}
+    <ul class="refs">
+      {% for l in site.data.links.items %}<li><span class="idx">[{{ forloop.index }}]</span><a href="{{ l.url | escape }}">{{ l[lk] }}</a></li>
+      {% endfor %}
+    </ul>
+    <div class="tags">
+      <span class="label">{{ t.research }} —</span>
+      {% for i in p.interests %}<span class="tag">{{ i }}</span>{% endfor %}
+    </div>
+  </div>
+  <div class="photo-wrap">
+    <img src="/photo.jpg" width="148" height="148" alt="{% if page.lang == 'zh' %}张麒麟的照片{% else %}Photo of Qilin Zhang{% endif %}">
+    <div class="photo-caption">Fig. 1 — Q. Zhang</div>
+  </div>
+</header>
+<hr class="rule-thin">
+<section><h2>{{ t.about }}</h2><div class="prose">{{ p.bio | markdownify }}</div></section>
+<section><h2>{{ t.selected }}</h2><ol class="sel">
+{% assign mine = site.papers | where: 'lang', page.lang | where_exp: 'd', 'd.featured > 0' | sort: 'featured' %}
+{% for d in mine %}<li><span class="idx">[{{ forloop.index }}]</span><div><a class="t" href="{{ d.url }}"{% if d.original_language == "en" %} lang="en"{% endif %}>{{ d.title }}</a>
+<div class="meta">{% include where.html d=d %}{% if d.lang == 'en' and d.original_language == 'zh' %} (in Chinese){% for o in site.papers %}{% if o.slug == d.slug and o.lang == 'zh' %}{% include original.html zh=o %}{% endif %}{% endfor %}{% endif %}</div>{% if d.contribution.size > 0 %}<p>{{ d.contribution }}</p>{% endif %}</div></li>
+{% endfor %}</ol><p class="more"><a href="{{ base }}/publications/">{{ t.all_publications }}</a></p></section>
+{% assign notes = site.notes | where: 'lang', page.lang | sort: 'date' | reverse %}
+{% if notes.size > 0 %}<section><h2>{{ t.latest }}</h2><ul class="rows">
+{% for n in notes limit: 3 %}<li><time class="num" datetime="{{ n.date | date: '%Y-%m-%d' }}">{{ n.date | date: '%Y-%m-%d' }}</time><div><a class="plain" href="{{ n.url }}">{{ n.title }}</a></div></li>
+{% endfor %}</ul><p class="more" style="margin-top:18px"><a href="{{ base }}/notes/">{{ t.all_notes }}</a></p></section>{% endif %}

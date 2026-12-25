@@ -1,0 +1,34 @@
+---
+layout: default
+---
+{%- assign t = site.data.ui[page.lang] -%}
+{%- assign en = page -%}{%- assign zh = page -%}
+{%- for d in site.papers -%}{%- if d.slug == page.slug -%}{%- if d.lang == 'en' -%}{%- assign en = d -%}{%- else -%}{%- assign zh = d -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+{%- if page.lang == 'zh' -%}{%- assign other = en -%}{%- assign sep = '、' -%}{%- else -%}{%- assign other = zh -%}{%- assign sep = ', ' -%}{%- endif -%}
+<article class="paper">
+  <p class="kind">{{ t[page.kind] }} · {{ page.year }}</p>
+  <h1{% if page.original_language == "en" %} lang="en"{% endif %}>{{ page.title }}</h1>
+  {% if other.title != page.title %}<p class="alt" lang="{% if page.lang == 'zh' %}en{% else %}zh-CN{% endif %}">{{ other.title }}</p>{% endif %}
+  <p class="authors">{{ page.authors | join: sep }}</p>
+  <p class="meta">{% unless page.kind contains 'thesis' %}{% include where.html d=page %}{% endunless %}{% if page.kind contains 'thesis' %}{{ page.container }}{% endif %}{% if page.lang == 'en' and page.original_language == 'zh' %} (in Chinese){% include original.html zh=zh no_title=true %}{% endif %}{% if page.doi.size > 0 %}{% unless page.lang == 'en' and page.original_language == 'zh' %}<br>{% endunless %}DOI: {{ page.doi }}{% endif %}</p>
+  {% if page.note.size > 0 %}<p class="meta">{{ page.note }}</p>{% endif %}
+  <div class="actions">
+    {% if page.pdf.size > 0 %}<a class="btn" href="{{ page.pdf }}">{{ t.pdf }}</a>{% endif %}
+    {% if page.url_original.size > 0 %}<a class="btn" href="{{ page.url_original }}">{{ t.publisher_page }}</a>{% elsif page.doi.size > 0 %}<a class="btn" href="https://doi.org/{{ page.doi }}">{{ t.publisher_page }}</a>{% endif %}
+    {% unless page.pdf.size > 0 %}<a class="btn" href="mailto:zhang70sw@swu.edu.cn?subject={{ page.title | strip_html | url_encode | replace: '+', '%20' }}">{{ t.request }}</a>{% endunless %}
+  </div>
+  {% if page.keywords.size > 0 %}<section>
+    <h2>{{ t.keywords }}</h2>
+    <div class="tags" style="margin-top:0">{% for k in page.keywords %}<span class="tag">{{ k }}</span>{% endfor %}</div>
+  </section>{% endif %}
+  <section>
+    <h2>{{ t.cite }}</h2>
+    {% assign styles = 'apa,gbt,bibtex' | split: ',' %}{% if page.lang == 'zh' %}{% assign styles = 'gbt,apa,bibtex' | split: ',' %}{% endif %}
+    {% for s in styles %}<div class="cite">
+      <h3>{% if s == 'apa' %}APA 7{% elsif s == 'gbt' %}GB/T 7714—2025{% else %}BibTeX{% endif %}</h3>
+      {% if s == 'bibtex' %}<pre class="text" id="cite-{{ s }}">{% include cite.html style=s en=en zh=zh lang=page.lang %}</pre>
+      {% else %}<p class="text" id="cite-{{ s }}">{% capture out %}{% include cite.html style=s en=en zh=zh %}{% endcapture %}{{ out | strip }}</p>{% endif %}
+      <button class="btn" type="button" data-copy="cite-{{ s }}" data-done="{{ t.copied }}">{{ t.copy }}</button>
+    </div>{% endfor %}
+  </section>
+</article>

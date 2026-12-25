@@ -1,0 +1,178 @@
+# 后台设置。此文件公开可见，不要在这里写任何密码或密钥。
+backend:
+  name: github
+  repo: Qilin-Zhang-QZ/Qilin-Zhang-QZ.github.io
+  branch: main
+  auth_methods: [token]
+site_url: https://qilin-zhang-qz.github.io
+display_url: https://qilin-zhang-qz.github.io
+media_folder: files/images
+public_folder: /files/images
+i18n:
+  structure: multiple_folders
+  locales: [zh, en]
+  default_locale: zh
+slug:
+  encoding: ascii
+collections:
+  - name: notes
+    label: 札记
+    label_singular: 札记
+    description: 短动态和长文章都写在这里。只写中文也可以，在编辑页关掉英文即可。
+    folder: _notes
+    create: true
+    i18n:
+      structure: multiple_folders
+      locales: [zh, en]
+      default_locale: zh
+      initial_locales: [zh]
+    slug:
+      template: "{{year}}-{{month}}-{{day}}"
+      editable: true
+      hint: 网址的最后一段，默认用日期。可以改成“日期-英文短语”，发布后尽量不要再改。
+      pattern: ['^[a-z0-9-]+$', 只能用小写字母、数字和连字符]
+    summary: "{{date}}　{{title}}"
+    sortable_fields: {fields: [date], default: {field: date, direction: descending}}
+    fields:
+      - {name: title, label: 标题, widget: string, i18n: true}
+      - {name: date, label: 日期, widget: datetime, type: date, format: YYYY-MM-DD, default: "{{now}}", i18n: duplicate}
+      - {name: body, label: 正文, widget: markdown, i18n: true}
+  - name: papers
+    label: 论著
+    label_singular: 论著
+    description: 每篇论著会自动生成中英文详情页和三种引用格式。
+    folder: _papers
+    create: true
+    i18n: true
+    slug:
+      editable: true
+      hint: 网址的最后一段，如 citation-irregularities。发布后尽量不要再改。
+      pattern: ['^[a-z0-9-]+$', 只能用小写字母、数字和连字符]
+    summary: "{{title}}"
+    sortable_fields: {fields: [year, title], default: {field: year, direction: descending}}
+    view_filters:
+      - {label: 代表作, field: featured, pattern: "[1-9]"}
+    view_groups:
+      - {label: 年份, field: year}
+    fields:
+      - {name: title, label: 题名, widget: string, i18n: true, hint: 英文论文两栏都填英文题名}
+      - {name: authors, label: 作者, widget: list, i18n: true, hint: "中文栏：张麒麟；英文栏：Zhang, Q.（每人一项）", field: {name: author, label: 作者, widget: string}}
+      - {name: container, label: 刊名 / 书名 / 学位授予单位, widget: string, i18n: true}
+      - {name: year, label: 年份, widget: number, value_type: int, i18n: duplicate}
+      - name: kind
+        label: 类型
+        widget: select
+        default: journal
+        i18n: duplicate
+        options:
+          - {label: 期刊论文, value: journal}
+          - {label: 读者来信, value: correspondence}
+          - {label: 著作章节, value: chapter}
+          - {label: 书评, value: review}
+          - {label: 专题访谈, value: interview}
+          - {label: 博士学位论文, value: thesis}
+          - {label: 硕士学位论文, value: masters_thesis}
+      - name: original_language
+        label: 原文语言
+        widget: select
+        default: zh
+        i18n: duplicate
+        options:
+          - {label: 中文, value: zh}
+          - {label: 英文, value: en}
+      - {name: volume, label: 卷, widget: string, required: false, i18n: duplicate}
+      - {name: issue, label: 期, widget: string, required: false, i18n: duplicate}
+      - {name: pages, label: 页码, widget: string, required: false, i18n: duplicate, hint: "如 46–55"}
+      - {name: doi, label: DOI, widget: string, required: false, i18n: duplicate, hint: 只填 10. 开头的部分}
+      - {name: url_original, label: 原文网址, widget: string, required: false, i18n: duplicate, hint: 没有 DOI 时填写}
+      - {name: editors, label: 主编（仅著作章节）, widget: string, required: false, i18n: true}
+      - {name: publisher, label: 出版社（仅著作章节）, widget: string, required: false, i18n: true}
+      - {name: place, label: 出版地 / 学校所在地, widget: string, required: false, i18n: true}
+      - {name: order, label: 同一年内的排序, widget: number, value_type: int, default: 1, i18n: duplicate}
+      - {name: featured, label: 代表作序号, widget: number, value_type: int, default: 0, min: 0, i18n: duplicate, hint: 0 表示不放首页；1 排最前}
+      - {name: contribution, label: 一句话贡献（代表作显示）, widget: text, required: false, i18n: true}
+      - {name: note, label: 备注, widget: string, required: false, i18n: true, hint: 如转载、获奖}
+      - {name: keywords, label: 关键词, widget: list, required: false, i18n: true, field: {name: keyword, label: 关键词, widget: string}}
+      - {name: pdf, label: 全文 PDF, widget: file, required: false, i18n: duplicate, media_folder: /files/papers, public_folder: /files/papers, hint: 仓库是公开的，只上传已确认可以公开的版本}
+  - name: site
+    label: 主页与栏目
+    files:
+      - name: profile_zh
+        label: 中文简介
+        file: _data/profile_zh.yml
+        fields: &profile
+          - name: roles
+            label: 职务
+            widget: list
+            summary: "{{title}} {{detail}}"
+            fields:
+              - {name: title, label: 职务, widget: string}
+              - {name: detail, label: 说明, widget: string, required: false}
+          - {name: interests, label: 研究方向, widget: list, field: {name: interest, label: 方向, widget: string}}
+          - {name: cv, label: 简历 PDF, widget: file, required: false, media_folder: /files/cv, public_folder: /files/cv, hint: 上传前请确认不含住址、手机号、出生日期}
+          - {name: bio, label: 个人简介, widget: markdown}
+          - {name: teaching_intro, label: 教学页开头, widget: markdown, required: false}
+      - name: profile_en
+        label: 英文简介
+        file: _data/profile_en.yml
+        fields: *profile
+      - name: projects
+        label: 科研项目
+        file: _data/projects.yml
+        fields:
+          - name: items
+            label: 项目
+            widget: list
+            summary: "{{title_zh}}"
+            fields:
+              - {name: title_zh, label: 中文名称, widget: string}
+              - {name: title_en, label: 英文名称, widget: string}
+              - {name: funder_zh, label: 来源（中文）, widget: string}
+              - {name: funder_en, label: 来源（英文）, widget: string}
+              - {name: number, label: 编号, widget: string, required: false}
+              - {name: period, label: 起止年份, widget: string, required: false}
+              - {name: role, label: 角色, widget: select, options: [{label: 主持, value: led}, {label: 参与, value: joined}]}
+              - {name: status, label: 状态, widget: select, required: false, options: [{label: 不显示, value: ""}, {label: 在研, value: ongoing}, {label: 已结项, value: finished}]}
+              - {name: note_zh, label: 备注（中文）, widget: string, required: false}
+              - {name: note_en, label: 备注（英文）, widget: string, required: false}
+      - name: teaching
+        label: 教学与荣誉
+        file: _data/teaching.yml
+        fields:
+          - name: courses
+            label: 课程
+            widget: list
+            summary: "{{name_zh}}"
+            fields:
+              - {name: level, label: 层次, widget: select, options: [{label: 研究生, value: postgraduate}, {label: 本科, value: undergraduate}]}
+              - {name: name_zh, label: 中文名, widget: string}
+              - {name: name_en, label: 英文名, widget: string}
+          - name: awards
+            label: 教学成果与获奖（中文页显示）
+            widget: list
+            summary: "{{year}} {{title_zh}}"
+            fields:
+              - {name: year, label: 年份, widget: number, value_type: int}
+              - {name: title_zh, label: 中文, widget: string, hint: 请不要写学生姓名}
+              - {name: title_en, label: 英文, widget: string, required: false}
+              - {name: works_zh, label: 指导作品, widget: list, required: false, field: {name: work, label: 作品名, widget: string}}
+          - name: honours
+            label: 学术荣誉
+            widget: list
+            summary: "{{year}} {{title_zh}}"
+            fields:
+              - {name: year, label: 年份, widget: string}
+              - {name: title_zh, label: 中文, widget: string}
+              - {name: title_en, label: 英文, widget: string, required: false}
+      - name: links
+        label: 联系方式与链接
+        file: _data/links.yml
+        fields:
+          - name: items
+            label: 链接
+            widget: list
+            summary: "{{label_zh}}"
+            fields:
+              - {name: label_zh, label: 中文名, widget: string}
+              - {name: label_en, label: 英文名, widget: string}
+              - {name: url, label: 网址, widget: string}

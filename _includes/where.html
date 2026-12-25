@@ -1,0 +1,10 @@
+{%- assign d = include.d -%}
+{%- if d.lang == 'zh' -%}
+  {%- if d.kind == 'chapter' -%}载《{{ d.container }}》，{{ d.editors }}主编，{{ d.publisher }}，{{ d.year }}，第 {{ d.pages | replace: '–', '—' }} 页
+  {%- elsif d.kind contains 'thesis' -%}{{ d.container }}，{{ d.year }}
+  {%- else -%}{% if d.original_language == 'zh' %}《{{ d.container }}》{% else %}<em>{{ d.container }}</em> {% endif %}{{ d.year }} 年{% if d.volume.size > 0 %}第 {{ d.volume }} 卷{% endif %}{% if d.issue.size > 0 %}第 {{ d.issue }} 期{% endif %}{% if d.pages.size > 0 %}，第 {{ d.pages | replace: '–', '—' }} 页{% endif %}{%- endif -%}
+{%- else -%}
+  {%- if d.kind == 'chapter' -%}In {{ d.editors }} (Ed.), <em>{{ d.container }}</em> (pp. {{ d.pages }}). {{ d.publisher }}, {{ d.year }}
+  {%- elsif d.kind contains 'thesis' -%}{{ d.container }}, {{ d.year }}
+  {%- else -%}<em>{{ d.container }}</em>{% if d.volume.size > 0 %}, {{ d.volume }}{% if d.issue.size > 0 %}({{ d.issue }}){% endif %}{% elsif d.issue.size > 0 %}, no. {{ d.issue }}{% endif %}{% if d.pages.size > 0 %}, {{ d.pages }}{% endif %}, {{ d.year }}{%- endif -%}
+{%- endif -%}

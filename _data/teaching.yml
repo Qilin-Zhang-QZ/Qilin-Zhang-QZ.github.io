@@ -1,0 +1,36 @@
+courses:
+  - {level: postgraduate, name_zh: 信息资源建设, name_en: Information Resources Development}
+  - {level: postgraduate, name_zh: 信息组织, name_en: Information Organization}
+  - {level: postgraduate, name_zh: 各类型图书馆（信息中心）管理, name_en: Management of Libraries}
+  - {level: postgraduate, name_zh: 学术道德与学术规范, name_en: Academic Ethics and Academic Norms}
+  - {level: undergraduate, name_zh: 信息资源管理, name_en: Information Resources Management}
+  - {level: undergraduate, name_zh: 研究方法与科研写作, name_en: Research Methods and Research Writing}
+awards:
+  - year: 2025
+    title_zh: 重庆市大学生信息素养大赛一等奖（研究生组、本科生组各一项），获评“突出贡献个人”
+    title_en: Two first prizes (postgraduate and undergraduate), Chongqing Student Information Literacy Competition; named Outstanding Contributor
+    works_zh: ["AI赋能下的粮食安全“智慧体检”", "新能源汽车浪潮汹涌：重庆能不能“雄起”？"]
+  - year: 2025
+    title_zh: 大学生“AI+信息素养”大赛优秀指导教师奖
+    title_en: Outstanding Instructor, College Students’ “AI+ Information Literacy” Competition
+    works_zh: []
+  - year: 2024
+    title_zh: 重庆市大学生信息素养大赛一等奖（本科生组），获评优秀指导教师
+    title_en: First prize (undergraduate), Chongqing Student Information Literacy Competition; Outstanding Instructor
+    works_zh: ["叶黄素是智商税还是物超所值？"]
+  - year: 2024
+    title_zh: 大学生信息素养大赛优秀指导教师
+    title_en: Outstanding Instructor, College Student Information Literacy Competition
+    works_zh: []
+  - year: 2023
+    title_zh: 重庆市大学生信息素养大赛一等奖两项，获评优秀指导教师
+    title_en: Two first prizes, Chongqing Student Information Literacy Competition; Outstanding Instructor
+    works_zh: ["长生不老药是否真的存在？", "水果真的越来越甜了吗"]
+  - year: 2023
+    title_zh: 重庆市大学生“大数据+”新文科应用创新大赛编程赛道本科组一等奖，获评优秀指导教师
+    title_en: First prize (programming track, undergraduate), Chongqing “Big Data+” New Liberal Arts Innovation Competition; Outstanding Instructor
+    works_zh: []
+honours:
+  - year: "2024, 2025, 2026"
+    title_zh: 中国知网高被引学者 TOP5%
+    title_en: CNKI Highly Cited Scholar (top 5%)

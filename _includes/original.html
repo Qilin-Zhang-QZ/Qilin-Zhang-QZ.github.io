@@ -1,0 +1,1 @@
+{%- assign z = include.zh -%}<span class="orig" lang="zh-CN">{% unless include.no_title %}{{ z.title }} <span class="sep">/</span> {% endunless %}{% if z.kind contains 'thesis' %}{{ z.container }}{% else %}《{{ z.container }}》{% endif %}</span>

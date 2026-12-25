@@ -1,0 +1,11 @@
+{%- assign mine = site.papers | where: 'lang', page.lang -%}
+{%- assign groups = mine | group_by: 'year' | sort: 'name' | reverse -%}
+{% for g in groups %}<div class="pub-year">{{ g.name }}</div>
+<ul class="pub-list">
+{% assign ds = g.items | sort: 'order' %}{% for d in ds %}{% for o in site.papers %}{% if o.slug == d.slug and o.lang != d.lang %}{% assign twin = o %}{% endif %}{% endfor %}<li><span class="idx">[{{ forloop.index }}]</span><span class="entry">
+{%- if page.lang == 'zh' and d.original_language == 'en' -%}<span lang="en">{% include cite.html style='list' en=twin zh=d link=true url=d.url %}</span>
+{%- elsif page.lang == 'zh' -%}{{ d.authors | join: '、' }}。<a class="t" href="{{ d.url }}"{% if d.original_language == "en" %} lang="en"{% endif %}>{{ d.title }}</a>。{% include where.html d=d %}。
+{%- else -%}{% include cite.html style='list' en=d zh=twin link=true %}{% if d.original_language == 'zh' %} (in Chinese){% endif %}{%- endif -%}
+{%- if d.pdf and d.pdf.size > 0 %} <a href="{{ d.pdf }}">PDF</a>{% endif -%}{% if d.lang == 'en' and d.original_language == 'zh' %}{% include original.html zh=twin %}{% endif %}</span></li>
+{% endfor %}</ul>
+{% endfor %}

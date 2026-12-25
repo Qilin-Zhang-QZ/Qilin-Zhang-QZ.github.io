@@ -1,0 +1,11 @@
+{%- assign t = site.data.ui[page.lang] -%}{%- capture pk -%}profile_{{ page.lang }}{%- endcapture -%}{%- capture kn -%}name_{{ page.lang }}{%- endcapture -%}{%- capture kt -%}title_{{ page.lang }}{%- endcapture -%}
+<section><div class="prose">{{ site.data[pk].teaching_intro | markdownify }}</div></section>
+<section><h2>{{ t.courses }}</h2><ul class="rows">
+{% assign levels = 'postgraduate,undergraduate' | split: ',' %}{% for l in levels %}{% assign cs = site.data.teaching.courses | where: 'level', l %}{% if cs.size > 0 %}<li><span class="num">{{ t[l] }}</span><div>{% for c in cs %}{{ c[kn] }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</div></li>{% endif %}
+{% endfor %}</ul></section>
+{% if page.lang == 'zh' %}<section><h2>{{ t.awards }}</h2><ul class="rows">
+{% for a in site.data.teaching.awards %}<li><span class="num">{{ a.year }}</span><div>{{ a[kt] }}{% if a.works_zh.size > 0 %}<div class="meta">指导作品：{% for w in a.works_zh %}《{{ w }}》{% endfor %}</div>{% endif %}</div></li>
+{% endfor %}</ul></section>
+<section><h2>{{ t.honours }}</h2><ul class="rows">
+{% for a in site.data.teaching.honours %}<li><span class="num">{{ a.year }}</span><div>{{ a[kt] }}</div></li>
+{% endfor %}</ul></section>{% endif %}

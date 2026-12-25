@@ -1,0 +1,47 @@
+{%- comment -%} include.en / include.zh: the two language versions of one paper; include.style: gbt | apa | bibtex | list {%- endcomment -%}
+{%- assign lb = '{' -%}{%- assign rb = '}' -%}{%- assign e = include.en -%}{%- assign z = include.zh -%}
+{%- if include.style == 'gbt' -%}
+  {%- assign d = z -%}{%- if d.original_language == 'en' -%}{%- assign c = ', ' -%}{%- assign k = ': ' -%}{%- assign l = '(' -%}{%- assign r = ')' -%}{%- assign more = ', et al' -%}{%- else -%}{%- assign c = '，' -%}{%- assign k = '：' -%}{%- assign l = '（' -%}{%- assign r = '）' -%}{%- assign more = '，等' -%}{%- endif -%}
+  {%- for a in d.authors limit: 3 -%}{{ a }}{%- unless forloop.last -%}{{ c }}{%- endunless -%}{%- endfor -%}{%- if d.authors.size > 3 -%}{{ more }}{%- endif -%}
+  {{ '. ' }}{{ d.title }}
+  {%- if d.kind == 'chapter' -%}[M]//{{ d.editors }}. {{ d.container }}. {{ d.place }}{{ k }}{{ d.publisher }}{{ c }}{{ d.year }}
+  {%- elsif d.kind contains 'thesis' -%}[D]. {{ d.place }}{{ k }}{{ d.container }}{{ c }}{{ d.year }}
+  {%- else -%}[J]. {{ d.container }}{{ c }}{{ d.year }}{%- if d.volume.size > 0 -%}{{ c }}{{ d.volume }}{%- endif -%}{%- if d.issue.size > 0 -%}{{ l }}{{ d.issue }}{{ r }}{%- endif -%}{%- endif -%}
+  {%- if d.pages.size > 0 -%}{{ k }}{{ d.pages | replace: '–', '-' }}{%- endif -%}.{%- if d.doi.size > 0 %} DOI:{{ d.doi }}.{%- endif -%}
+{%- elsif include.style == 'bibtex' -%}
+{%- if include.lang == 'zh' -%}{%- assign d = z -%}{%- else -%}{%- assign d = e -%}{%- endif -%}
+@{% if d.kind == 'chapter' %}incollection{% elsif d.kind contains 'thesis' %}{% if d.kind == 'thesis' %}phdthesis{% else %}mastersthesis{% endif %}{% else %}article{% endif %}{{ lb }}zhang{{ d.year }}{{ e.slug | split: '-' | first }},
+  author = {{ lb }}{% if d.original_language == 'zh' and include.lang == 'zh' %}{{ d.authors | join: ' and ' }}{% else %}{{ e.authors | join: ' and ' }}{% endif %}{{ rb }},
+  title = {{ lb }}{{ d.title }}{{ rb }},
+{%- if d.kind == 'chapter' %}
+  booktitle = {{ lb }}{{ d.container }}{{ rb }},
+  editor = {{ lb }}{{ d.editors }}{{ rb }},
+  publisher = {{ lb }}{{ d.publisher }}{{ rb }},
+{%- elsif d.kind contains 'thesis' %}
+  school = {{ lb }}{{ d.container }}{{ rb }},
+{%- else %}
+  journal = {{ lb }}{{ d.container }}{{ rb }},
+{%- endif -%}
+{%- if d.volume.size > 0 %}
+  volume = {{ lb }}{{ d.volume }}{{ rb }},{% endif -%}
+{%- if d.issue.size > 0 %}
+  number = {{ lb }}{{ d.issue }}{{ rb }},{% endif -%}
+{%- if d.pages.size > 0 %}
+  pages = {{ lb }}{{ d.pages | replace: '–', '--' }}{{ rb }},{% endif -%}
+{%- if d.doi.size > 0 %}
+  doi = {{ lb }}{{ d.doi }}{{ rb }},{% endif %}
+  year = {{ lb }}{{ d.year }}{{ rb }}
+}
+{%- else -%}
+  {%- assign n = e.authors.size -%}
+  {%- for a in e.authors -%}{%- if forloop.last and n > 1 -%}&amp; {% endif -%}{{ a }}{%- unless forloop.last -%},{{ ' ' }}{%- endunless -%}{%- endfor -%}
+  {{ ' (' }}{{ e.year }}).{{ ' ' }}
+  {%- if include.link -%}<a class="t" href="{{ include.url | default: e.url }}">{{ e.title }}</a>{%- else -%}{{ e.title }}{%- endif -%}
+  {%- if e.kind == 'correspondence' %} [Correspondence]{% elsif e.kind contains 'thesis' %} [{% if e.kind == 'thesis' %}Doctoral dissertation{% else %}Master’s thesis{% endif %}, {{ e.container }}]{% endif -%}{{ '. ' }}
+  {%- if e.kind == 'chapter' -%}In {{ e.editors }} (Ed.), <em>{{ e.container }}</em>{% if include.link == nil and z.container != e.container %} {{ z.container }}{% endif %} (pp. {{ e.pages }}). {{ e.publisher }}.
+  {%- elsif e.kind contains 'journal' or e.kind == 'correspondence' or e.kind == 'interview' or e.kind == 'review' -%}<em>{{ e.container }}</em>{% if include.link == nil and z.container != e.container %} {{ z.container }}{% endif %}
+    {%- if e.volume.size > 0 -%}, <em>{{ e.volume }}</em>{%- if e.issue.size > 0 -%}({{ e.issue }}){%- endif -%}{%- elsif e.issue.size > 0 -%}, ({{ e.issue }}){%- endif -%}
+    {%- if e.pages.size > 0 -%}, {{ e.pages }}{%- endif -%}.
+  {%- endif -%}
+  {%- if e.doi.size > 0 and include.link == nil %} https://doi.org/{{ e.doi }}{%- endif -%}
+{%- endif -%}

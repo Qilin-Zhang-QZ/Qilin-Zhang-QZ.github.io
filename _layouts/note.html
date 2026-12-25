@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<article class="paper">
+  <p class="kind"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y-%m-%d' }}</time></p>
+  <h1>{{ page.title }}</h1>
+  <div class="prose">{{ content }}</div>
+</article>
+<p class="more" style="margin-top:44px"><a href="{% if page.lang == 'zh' %}/zh{% endif %}/notes/">{{ site.data.ui[page.lang].all_notes }}</a></p>

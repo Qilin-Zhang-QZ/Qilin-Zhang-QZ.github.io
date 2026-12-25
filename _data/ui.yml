@@ -1,0 +1,80 @@
+en:
+  site: Personal Page
+  home: Home
+  publications: Publications
+  projects: Projects
+  teaching: Teaching
+  notes: Notes
+  cv: CV
+  about: About me
+  selected: Selected work
+  latest: Latest notes
+  all_publications: All publications
+  all_notes: All notes
+  keywords: Keywords
+  cite: Cite this work
+  copy: Copy
+  copied: Copied
+  publisher_page: Publisher page
+  pdf: Full text (PDF)
+  request: Request a copy by email
+  research: Research
+  switch: 中文
+  journal: Journal article
+  correspondence: Correspondence
+  chapter: Book chapter
+  thesis: Doctoral dissertation
+  masters_thesis: Master’s thesis
+  interview: Interview
+  review: Book review
+  led: Principal investigator
+  joined: Participant
+  ongoing: Ongoing
+  finished: Completed
+  courses: Courses
+  awards: Teaching awards
+  honours: Academic honours
+  postgraduate: Postgraduate
+  undergraduate: Undergraduate
+  updated: Last updated
+  empty: Nothing here yet.
+zh:
+  site: 个人主页
+  home: 首页
+  publications: 论著
+  projects: 科研项目
+  teaching: 教学
+  notes: 札记
+  cv: 简历
+  about: 关于我
+  selected: 代表作
+  latest: 最新札记
+  all_publications: 全部论著
+  all_notes: 全部札记
+  keywords: 关键词
+  cite: 引用本文
+  copy: 复制
+  copied: 已复制
+  publisher_page: 原文链接
+  pdf: 全文（PDF）
+  request: 邮件索取全文
+  research: 研究方向
+  switch: English
+  journal: 期刊论文
+  correspondence: 读者来信
+  chapter: 著作章节
+  thesis: 博士学位论文
+  masters_thesis: 硕士学位论文
+  interview: 专题访谈
+  review: 书评
+  led: 主持
+  joined: 参与
+  ongoing: 在研
+  finished: 已结项
+  courses: 课程
+  awards: 教学成果与获奖
+  honours: 学术荣誉
+  postgraduate: 研究生课程
+  undergraduate: 本科课程
+  updated: 更新于
+  empty: 暂无内容。

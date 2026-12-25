@@ -1,0 +1,15 @@
+{%- if page.original_language == 'zh' and page.lang == 'zh' or page.original_language == 'en' and page.lang == 'en' or page.lang == 'en' -%}
+<meta name="citation_title" content="{{ page.title | strip_html | escape }}">
+{% for a in page.authors %}<meta name="citation_author" content="{{ a | escape }}">
+{% endfor %}<meta name="citation_publication_date" content="{{ page.year }}">
+{% if page.kind == 'chapter' %}<meta name="citation_inbook_title" content="{{ page.container | escape }}">
+{% elsif page.kind contains 'thesis' %}<meta name="citation_dissertation_institution" content="{{ page.container | escape }}">
+{% else %}<meta name="citation_journal_title" content="{{ page.container | escape }}">
+{% endif %}{% if page.volume.size > 0 %}<meta name="citation_volume" content="{{ page.volume }}">
+{% endif %}{% if page.issue.size > 0 %}<meta name="citation_issue" content="{{ page.issue }}">
+{% endif %}{% if page.pages.size > 0 %}{% assign pp = page.pages | split: '–' %}<meta name="citation_firstpage" content="{{ pp[0] }}">
+<meta name="citation_lastpage" content="{{ pp | last }}">
+{% endif %}{% if page.doi.size > 0 %}<meta name="citation_doi" content="{{ page.doi }}">
+{% endif %}{% if page.pdf.size > 0 %}<meta name="citation_pdf_url" content="{{ page.pdf | absolute_url }}">
+{% endif %}<meta name="citation_language" content="{{ page.original_language }}">
+{%- endif -%}

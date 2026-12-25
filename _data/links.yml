@@ -1,0 +1,6 @@
+items:
+  - {label_en: Email, label_zh: 邮箱, url: "mailto:zhang70sw@swu.edu.cn"}
+  - {label_en: ORCID, label_zh: ORCID, url: "https://orcid.org/0000-0001-9761-5463"}
+  - {label_en: Google Scholar, label_zh: 谷歌学术, url: "https://scholar.google.com/citations?user=QEryaysAAAAJ"}
+  - {label_en: ResearchGate, label_zh: ResearchGate, url: "https://www.researchgate.net/profile/Qilin-Zhang-19"}
+  - {label_en: LinkedIn, label_zh: 领英, url: "https://www.linkedin.com/in/qilin-zhang-25b26183/"}

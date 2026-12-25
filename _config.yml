@@ -1,0 +1,25 @@
+title: Qilin Zhang
+url: https://qilin-zhang-qz.github.io
+baseurl: ""
+timezone: Asia/Shanghai
+markdown: kramdown
+plugins:
+  - jekyll-sitemap
+exclude: [README.md, Gemfile, Gemfile.lock, vendor]
+collections:
+  papers: {output: true}
+  notes: {output: true}
+defaults:
+  - scope: {path: "", type: pages}
+    values: {layout: default, lang: en}
+  - scope: {path: "zh"}
+    values: {lang: zh}
+  - scope: {path: "_papers/en", type: papers}
+    values: {layout: paper, lang: en, permalink: "/papers/:name/"}
+  - scope: {path: "_papers/zh", type: papers}
+    values: {layout: paper, lang: zh, permalink: "/zh/papers/:name/"}
+  - scope: {path: "_notes/en", type: notes}
+    values: {layout: note, lang: en, permalink: "/notes/:name/"}
+  - scope: {path: "_notes/zh", type: notes}
+    values: {layout: note, lang: zh, permalink: "/zh/notes/:name/"}
+future: true

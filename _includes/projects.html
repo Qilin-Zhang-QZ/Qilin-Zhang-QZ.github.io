@@ -1,0 +1,5 @@
+{%- assign t = site.data.ui[page.lang] -%}{%- capture kt -%}title_{{ page.lang }}{%- endcapture -%}{%- capture kf -%}funder_{{ page.lang }}{%- endcapture -%}{%- capture kn -%}note_{{ page.lang }}{%- endcapture -%}
+{%- assign roles = 'led,joined' | split: ',' -%}
+{% for r in roles %}{% assign list = site.data.projects.items | where: 'role', r %}{% if list.size > 0 %}<section><h2>{{ t[r] }}</h2><ul class="rows">
+{% for x in list %}<li><span class="num">{% if page.lang == "zh" %}{{ x.period }}{% else %}{{ x.period | replace: "—", "–" }}{% endif %}</span><div><strong>{{ x[kt] }}</strong><div class="meta">{{ x[kf] }}{% if x.number.size > 0 %} · {{ x.number }}{% endif %}{% if x.status.size > 0 %} · {{ t[x.status] }}{% endif %}{% if x[kn].size > 0 %} · {{ x[kn] }}{% endif %}</div></div></li>
+{% endfor %}</ul></section>{% endif %}{% endfor %}
