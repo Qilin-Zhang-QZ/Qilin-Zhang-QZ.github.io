@@ -1,9 +1,9 @@
 ---
 title: 'How to categorize citation irregularities: A proposal based on an exploration of the literature'
 authors:
-- Zhang, Q.
-- Li, Y.
-- Bouter, L.
+  - Zhang, Q.
+  - Li, Y.
+  - Bouter, L.
 container: Accountability in Research
 year: 2026
 kind: journal
@@ -21,9 +21,9 @@ featured: 1
 contribution: Proposes nine categories of citation irregularities, based on an exploration of the literature.
 note: ''
 keywords:
-- Citation irregularities
-- citation misconduct
-- research integrity
-- research misconduct
-pdf: ''
+  - Citation irregularities
+  - citation misconduct
+  - research integrity
+  - research misconduct
+pdf: /files/papers/How to categorize citation irregularities A proposal based on an exploration of the literature.pdf
 ---
