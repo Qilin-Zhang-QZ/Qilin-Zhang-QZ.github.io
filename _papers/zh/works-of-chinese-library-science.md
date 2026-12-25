@@ -17,7 +17,7 @@ place: 南京
 order: 3
 featured: 0
 contribution: ''
-note: 全文为作者书稿，文字与页码以正式出版本为准。
+note: 全文为作者修订版书稿（2026年12月），内容与2023年正式出版本有所不同；引用时文字与页码请以正式出版本为准。
 keywords: []
 pdf: /files/papers/works-of-chinese-library-science.pdf
 ---
