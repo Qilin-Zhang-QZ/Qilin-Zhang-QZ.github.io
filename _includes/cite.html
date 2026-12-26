@@ -1,13 +1,13 @@
 {%- comment -%} include.en / include.zh: the two language versions of one paper; include.style: gbt | apa | bibtex | list {%- endcomment -%}
 {%- assign lb = '{' -%}{%- assign rb = '}' -%}{%- assign e = include.en -%}{%- assign z = include.zh -%}
 {%- if include.style == 'gbt' -%}
-  {%- assign d = z -%}{%- if d.original_language == 'en' -%}{%- assign c = ', ' -%}{%- assign k = ': ' -%}{%- assign l = '(' -%}{%- assign r = ')' -%}{%- assign more = ', et al' -%}{%- else -%}{%- assign c = '，' -%}{%- assign k = '：' -%}{%- assign l = '（' -%}{%- assign r = '）' -%}{%- assign more = '，等' -%}{%- endif -%}
+  {%- assign d = z -%}{%- if d.original_language == 'en' -%}{%- assign c = ', ' -%}{%- assign k = ': ' -%}{%- assign l = '(' -%}{%- assign r = ')' -%}{%- assign more = ', et al' -%}{%- assign dot = '. ' -%}{%- else -%}{%- comment -%} 中文著录：半角符号，项目之间不空格 {%- endcomment -%}{%- assign c = ',' -%}{%- assign k = ':' -%}{%- assign l = '(' -%}{%- assign r = ')' -%}{%- assign more = ',等' -%}{%- assign dot = '.' -%}{%- endif -%}
   {%- for a in d.authors limit: 3 -%}{{ a }}{%- unless forloop.last -%}{{ c }}{%- endunless -%}{%- endfor -%}{%- if d.authors.size > 3 -%}{{ more }}{%- endif -%}
-  {{ '. ' }}{{ d.title }}
-  {%- if d.kind == 'chapter' -%}[M]//{{ d.editors }}. {{ d.container }}. {{ d.place }}{{ k }}{{ d.publisher }}{{ c }}{{ d.year }}
-  {%- elsif d.kind contains 'thesis' -%}[D]. {{ d.place }}{{ k }}{{ d.container }}{{ c }}{{ d.year }}
-  {%- else -%}[J]. {{ d.container }}{{ c }}{{ d.year }}{%- if d.volume.size > 0 -%}{{ c }}{{ d.volume }}{%- endif -%}{%- if d.issue.size > 0 -%}{{ l }}{{ d.issue }}{{ r }}{%- endif -%}{%- endif -%}
-  {%- if d.pages.size > 0 -%}{{ k }}{{ d.pages | replace: '–', '-' }}{%- endif -%}.{%- if d.doi.size > 0 %} DOI:{{ d.doi }}.{%- endif -%}
+  {{ dot }}{% if include.link %}<a class="t" href="{{ d.url }}">{{ d.title }}</a>{% else %}{{ d.title }}{% endif %}
+  {%- if d.kind == 'chapter' -%}[M]//{{ d.editors }}{{ dot }}{{ d.container }}{{ dot }}{{ d.place }}{{ k }}{{ d.publisher }}{{ c }}{{ d.year }}
+  {%- elsif d.kind contains 'thesis' -%}[D]{{ dot }}{{ d.place }}{{ k }}{{ d.container }}{{ c }}{{ d.year }}
+  {%- else -%}[J]{{ dot }}{{ d.container }}{{ c }}{{ d.year }}{%- if d.volume.size > 0 -%}{{ c }}{{ d.volume }}{%- endif -%}{%- if d.issue.size > 0 -%}{{ l }}{{ d.issue }}{{ r }}{%- endif -%}{%- endif -%}
+  {%- if d.pages.size > 0 -%}{{ k }}{{ d.pages | replace: '–', '-' }}{%- endif -%}.{%- if d.doi.size > 0 and include.link == nil -%}{% if dot == '. ' %}{{ ' ' }}{% endif %}DOI:{{ d.doi }}.{%- endif -%}
 {%- elsif include.style == 'bibtex' -%}
 {%- if include.lang == 'zh' -%}{%- assign d = z -%}{%- else -%}{%- assign d = e -%}{%- endif -%}
 @{% if d.kind == 'chapter' %}incollection{% elsif d.kind contains 'thesis' %}{% if d.kind == 'thesis' %}phdthesis{% else %}mastersthesis{% endif %}{% else %}article{% endif %}{{ lb }}zhang{{ d.year }}{{ e.slug | split: '-' | first }},

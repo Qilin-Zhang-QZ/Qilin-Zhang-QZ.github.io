@@ -1,8 +1,9 @@
 {%- assign d = include.d -%}
 {%- if d.lang == 'zh' -%}
-  {%- if d.kind == 'chapter' -%}载《{{ d.container }}》，{{ d.editors }}主编，{{ d.publisher }}，{{ d.year }}，第 {{ d.pages | replace: '–', '—' }} 页
-  {%- elsif d.kind contains 'thesis' -%}{{ d.container }}，{{ d.year }}
-  {%- else -%}{% if d.original_language == 'zh' %}《{{ d.container }}》{% else %}<em>{{ d.container }}</em> {% endif %}{{ d.year }} 年{% if d.volume.size > 0 %}第 {{ d.volume }} 卷{% endif %}{% if d.issue.size > 0 %}第 {{ d.issue }} 期{% endif %}{% if d.pages.size > 0 %}，第 {{ d.pages | replace: '–', '—' }} 页{% endif %}{%- endif -%}
+  {%- if d.original_language == 'en' -%}{%- assign wc = ', ' -%}{%- assign wk = ': ' -%}{%- else -%}{%- assign wc = ',' -%}{%- assign wk = ':' -%}{%- endif -%}
+  {%- if d.kind == 'chapter' -%}{{ d.editors }}.{{ d.container }}.{{ d.place }}:{{ d.publisher }},{{ d.year }}:{{ d.pages | replace: '–', '-' }}
+  {%- elsif d.kind contains 'thesis' -%}{{ d.place }}:{{ d.container }},{{ d.year }}
+  {%- else -%}{{ d.container }}{{ wc }}{{ d.year }}{% if d.volume.size > 0 %}{{ wc }}{{ d.volume }}{% endif %}{% if d.issue.size > 0 %}({{ d.issue }}){% endif %}{% if d.pages.size > 0 %}{{ wk }}{{ d.pages | replace: '–', '-' }}{% endif %}{%- endif -%}
 {%- else -%}
   {%- if d.kind == 'chapter' -%}In {{ d.editors }} (Ed.), <em>{{ d.container }}</em> (pp. {{ d.pages }}). {{ d.publisher }}, {{ d.year }}
   {%- elsif d.kind contains 'thesis' -%}{{ d.container }}, {{ d.year }}

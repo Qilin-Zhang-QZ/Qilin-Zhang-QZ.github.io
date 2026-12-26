@@ -38,8 +38,8 @@ collections:
       - {name: date, label: 日期, widget: datetime, type: date, format: YYYY-MM-DD, default: "{{now}}", i18n: duplicate}
       - {name: body, label: 正文, widget: markdown, i18n: true}
   - name: papers
-    label: 论著
-    label_singular: 论著
+    label: 学术成果
+    label_singular: 学术成果
     description: 每篇论著会自动生成中英文详情页和三种引用格式。
     folder: _papers
     create: true
