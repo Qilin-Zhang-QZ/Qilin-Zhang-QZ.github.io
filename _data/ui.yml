@@ -41,7 +41,7 @@ en:
 zh:
   site: 个人主页
   home: 首页
-  publications: 论著
+  publications: 学术成果
   projects: 科研项目
   teaching: 教学
   notes: 札记
@@ -49,7 +49,7 @@ zh:
   about: 关于我
   selected: 代表作
   latest: 最新札记
-  all_publications: 全部论著
+  all_publications: 全部学术成果
   all_notes: 全部札记
   keywords: 关键词
   cite: 引用本文
