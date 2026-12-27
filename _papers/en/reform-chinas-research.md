@@ -1,7 +1,7 @@
 ---
 title: Sideline vested interests to reform China’s research
 authors:
-- Zhang, Q.
+  - Zhang, Q.
 container: Nature
 year: 2026
 kind: correspondence

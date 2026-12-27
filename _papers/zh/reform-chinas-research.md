@@ -1,7 +1,7 @@
 ---
 title: Sideline vested interests to reform China’s research
 authors:
-- Zhang Qilin
+  - Zhang Qilin
 container: Nature
 year: 2026
 kind: correspondence
@@ -16,7 +16,7 @@ publisher: ''
 place: ''
 order: 1
 featured: 2
-contribution: 主张把公开评审报告、资助决定和数据作为中国科研评价改革的首要目标。
+contribution: 主张将提高透明度作为中国科研评价改革的首要目标。
 note: ''
 keywords: []
 pdf: ''
